@@ -48,7 +48,7 @@ Lo que ya funciona, por orden de impacto:
 2. **Datos estructurados** completos: `Product` + `Offer` (precio, envío, devoluciones), `Organization`,
    `FAQPage`, `HowTo` del reto. Los LLM citan lo que pueden leer como hecho.
 3. **robots.txt**: permitir los bots de **búsqueda** de IA (OAI-SearchBot, ChatGPT-User, PerplexityBot,
-   Claude-SearchBot, Google-Extended según decidamos). Bing Webmaster es lo que alimenta ChatGPT search y Copilot.
+   Claude-SearchBot, Google-Extended — permitido). Bing Webmaster es lo que alimenta ChatGPT search y Copilot.
 4. **Contenido que contesta preguntas** («cómo hacer un reto de 30 días», «disciplina diaria»): respuestas cortas
    arriba, con fecha y autor (E-E-A-T). Es lo que los LLM extraen.
 5. **Búsqueda social**: TikTok, Instagram, YouTube Shorts y Pinterest son buscadores. Palabra clave en el texto
@@ -74,8 +74,8 @@ Lo que ya funciona, por orden de impacto:
   denied). Sustituye al «banner para todos» de §2.2.
 - **Corrección del CTO a §2.3: `reto_day_completed` NO va a GA4.** El avance del reto vive en Postgres (F3) y las
   cohortes salen de ahí. GA4 recibe solo `sign_up` del reto, sin nada de salud. Así lo promete la política.
-- **Bots de IA: solo búsqueda** (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot). GPTBot y
-  Google-Extended bloqueados por ahora.
+- **Bots de IA: solo búsqueda** (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot). GPTBot
+  bloqueado; Google-Extended permitido (2026-11-28, ver abajo).
 - **Reto solo para mayores de 18** (dicho en la política y junto al formulario; sin casilla).
 - **La promesa de Carácter no se guarda** (se escribe para uno mismo). F3 no tiene campo de texto libre.
 - Abierto para el abogado: si la ley de Washington (*My Health My Data*) cubre unas casillas de ejercicio. Mientras,
@@ -168,10 +168,10 @@ Rama `medicion-seo` (PR a `develop`). TDD; construido por el Especialista en SEO
 - **robots.txt** (`src/lib/robots-policy.ts`, pura): `*` rastrea todo menos `/api/` y `/gracias`. Bots de **búsqueda** de IA
   permitidos de forma explícita (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot,
   Claude-User) y con los mismos `disallow` repetidos (un grupo propio ignora a `*`). Bots de **entrenamiento** cerrados
-  (GPTBot, Google-Extended, ClaudeBot, CCBot, Applebot-Extended, meta-externalagent, Bytespider, anthropic-ai, Claude-Web,
+  (GPTBot, ClaudeBot, CCBot, Applebot-Extended, meta-externalagent, Bytespider, anthropic-ai, Claude-Web,
   cohere-training-data-crawler, AI2Bot). Amazonbot y Diffbot no: uso mixto. Staging: todo cerrado.
-  **Decisión pendiente de Luis:** bloquear `Google-Extended` también saca el sitio del grounding de Gemini Apps y Vertex AI
-  (no afecta a Google Search ni a AI Overviews). Hoy está bloqueado; es una línea en `robots-policy.ts`.
+  **`Google-Extended` permitido** (decisión de Luis, 2026-11-28): bloquearlo nos sacaba del grounding de Gemini Apps y
+  Vertex AI. Cae en `*` como Googlebot.
 - **JSON-LD** (`src/lib/structured-data.ts`): `Product`/`Offer` ahora con `material` y `color` (campos opcionales nuevos del dominio, rellenos en el catálogo).
   `Organization` con `legalName` y `PostalAddress` (`site.postalAddress` es un objeto; el pie lo formatea con
   `formatPostalAddress`; `null` ⇒ se omite). Sin `parentOrganization` (contradecía `legalName`). Sin `priceValidUntil`

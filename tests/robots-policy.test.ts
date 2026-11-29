@@ -7,7 +7,7 @@ const rules = (r = prod()) => [r.rules].flat();
 const rulesFor = (ua: string, r = prod()) => rules(r).filter((x) => [x.userAgent].flat().includes(ua));
 
 describe('robots: producción', () => {
-  it.each(['GPTBot', 'Google-Extended', 'ClaudeBot', 'CCBot', 'Applebot-Extended', 'meta-externalagent', 'Bytespider', 'anthropic-ai', 'Claude-Web', 'cohere-training-data-crawler', 'AI2Bot'])(
+  it.each(['GPTBot', 'ClaudeBot', 'CCBot', 'Applebot-Extended', 'meta-externalagent', 'Bytespider', 'anthropic-ai', 'Claude-Web', 'cohere-training-data-crawler', 'AI2Bot'])(
     'bloquea el bot de entrenamiento %s entero',
     (bot) => {
       expect(AI_TRAINING_BOTS).toContain(bot);
@@ -27,9 +27,8 @@ describe('robots: producción', () => {
     },
   );
 
-  it('Googlebot y Bingbot caen en `*`: permitido salvo /api/ y /gracias, sin grupo que los cierre', () => {
-    expect(rulesFor('Googlebot')).toEqual([]);
-    expect(rulesFor('Bingbot')).toEqual([]);
+  it.each(['Googlebot', 'Bingbot', 'Google-Extended'])('%s cae en `*`: permitido salvo /api/ y /gracias, sin grupo propio', (bot) => {
+    expect(rulesFor(bot)).toEqual([]);
     const star = rulesFor('*')[0];
     expect(star?.allow).toBe('/');
     expect([star?.disallow].flat()).toEqual(['/api/', '/gracias']);

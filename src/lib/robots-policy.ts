@@ -6,10 +6,10 @@ export const AI_SEARCH_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot',
 /**
  * Bots que recogen texto para ENTRENAR modelos: bloqueados (decisión de Luis, 2026-11-28).
  * Amazonbot y Diffbot NO van: uso mixto (asistente de compras / datos para terceros).
- * Ojo, DECISIÓN PENDIENTE DE LUIS: bloquear Google-Extended también saca el sitio del grounding de Gemini Apps y
- * Vertex AI. No afecta a Google Search ni a AI Overviews (esos usan Googlebot).
+ * Google-Extended NO va (decisión de Luis, 2026-11-28): bloquearlo también nos saca del grounding de Gemini Apps y
+ * Vertex AI, y para una marca pequeña que Gemini nos cite vale más que no aportar al entrenamiento. Cae en `*`.
  */
-export const AI_TRAINING_BOTS = ['GPTBot', 'Google-Extended', 'ClaudeBot', 'CCBot', 'Applebot-Extended', 'meta-externalagent', 'Bytespider', 'anthropic-ai', 'Claude-Web', 'cohere-training-data-crawler', 'AI2Bot'] as const;
+export const AI_TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'CCBot', 'Applebot-Extended', 'meta-externalagent', 'Bytespider', 'anthropic-ai', 'Claude-Web', 'cohere-training-data-crawler', 'AI2Bot'] as const;
 
 const PRIVATE_PATHS = ['/api/', '/gracias'];
 
