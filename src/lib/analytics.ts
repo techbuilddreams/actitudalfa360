@@ -5,6 +5,8 @@
  * `purchase` NO está aquí: sale del servidor (webhook de Stripe), donde vive la verdad del dinero.
  */
 
+import { LOOKS_LIKE_EMAIL } from '@/domain/attribution';
+
 export interface AnalyticsItem { item_id: string; item_name: string; priceCents: number; quantity: number }
 
 export type AnalyticsEvent =
@@ -27,14 +29,15 @@ const commerce = (items: readonly AnalyticsItem[]): GtagParams => ({
 });
 
 /**
- * Lo único de la URL que sale hacia Google: origen + ruta + utm_* (de dónde vino la visita).
- * Todo lo demás se quita: `/gracias?pedido=cs_…` lleva el ID de la sesión de Stripe, que abre la página del pedido.
+ * Lo único de la URL que sale hacia Google: origen + ruta + utm_* (de dónde vino la visita), salvo la utm_* que
+ * traiga un correo (la política promete que no sale). Todo lo demás se quita: `/gracias?pedido=cs_…` lleva el ID
+ * de la sesión de Stripe, que abre la página del pedido.
  */
 export function safeLocation(href: string): string {
   try {
     const u = new URL(href);
     const keep = new URLSearchParams();
-    for (const [k, v] of u.searchParams) if (k.startsWith('utm_')) keep.append(k, v);
+    for (const [k, v] of u.searchParams) if (k.startsWith('utm_') && !LOOKS_LIKE_EMAIL.test(v)) keep.append(k, v);
     const q = keep.toString();
     return `${u.origin}${u.pathname}${q ? `?${q}` : ''}`;
   } catch {

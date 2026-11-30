@@ -49,7 +49,7 @@ export function gaSessionIdFromCookie(value: string | undefined): string | null 
 /** Mitad de un par sustituto sin su pareja: Stripe la rechaza (encodeURIComponent lanza) y el pago no abre. */
 const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
 /** Un correo en una UTM (boletines que lo meten en utm_content): dato personal que no guardamos. */
-const LOOKS_LIKE_EMAIL = /@|%40/i;
+export const LOOKS_LIKE_EMAIL = /@|%40/i;
 
 /**
  * Texto bien formado, sin controles, sin correos y de 100 CARACTERES como mucho (no unidades UTF-16: cortar

@@ -83,7 +83,7 @@ describe('ConsentManager', () => {
     const { analytics, load } = setup({ analytics: true });
     expect(load).toHaveBeenCalledWith(ID);
     analytics.track({ name: 'sign_up', method: 'email', source: 'home' });
-    expect(calls()).toContainEqual(['event', 'sign_up', { method: 'email', source: 'home' }]);
+    expect(calls()).toContainEqual(['event', 'sign_up', expect.objectContaining({ method: 'email', source: 'home', page_location: expect.any(String) })]);
     expect(screen.queryByRole('region', { name: text.label })).toBeNull();
   });
 

@@ -113,6 +113,10 @@ describe('safeLocation (lo único de la URL que sale hacia Google)', () => {
   it('conserva solo utm_* (el origen de la visita) y quita el resto, y el hash', () =>
     expect(safeLocation('https://a.com/p?email=ana%40x.com&utm_source=tiktok&utm_campaign=reto&gclid=1#x'))
       .toBe('https://a.com/p?utm_source=tiktok&utm_campaign=reto'));
+  it('quita la utm_* que trae un correo (boletines que lo meten en utm_content), cruda o codificada', () => {
+    expect(safeLocation('https://a.com/?utm_source=news&utm_content=juan%40gmail.com')).toBe('https://a.com/?utm_source=news');
+    expect(safeLocation('https://a.com/?utm_term=ana@x.com&utm_medium=email')).toBe('https://a.com/?utm_medium=email');
+  });
   it('una URL rota no lanza: devuelve vacío', () => expect(safeLocation('::')).toBe(''));
 });
 
