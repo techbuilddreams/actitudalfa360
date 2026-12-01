@@ -82,14 +82,14 @@ describe('ConsentManager', () => {
   it('con permiso: carga gtag y los eventos llegan como gtag("event", …)', () => {
     const { analytics, load } = setup({ analytics: true });
     expect(load).toHaveBeenCalledWith(ID);
-    analytics.track({ name: 'sign_up', method: 'email', source: 'home' });
-    expect(calls()).toContainEqual(['event', 'sign_up', { method: 'email', source: 'home' }]);
+    analytics.track({ name: 'view_item', item: { item_id: 'T', item_name: 'Taza', priceCents: 1999, quantity: 1 } });
+    expect(calls()).toContainEqual(['event', 'view_item', expect.objectContaining({ currency: 'USD', page_location: expect.any(String) })]);
     expect(screen.queryByRole('region', { name: text.label })).toBeNull();
   });
 
   it('sin permiso y sin banner (GPC, o rechazó antes): ni carga ni manda, y tira la cola', () => {
     const { analytics, load } = setup({ analytics: false });
-    analytics.track({ name: 'sign_up', method: 'email', source: 'home' });
+    analytics.track({ name: 'view_item', item: { item_id: 'T', item_name: 'Taza', priceCents: 1999, quantity: 1 } });
     expect(load).not.toHaveBeenCalled();
     expect(w.dataLayer).toBeUndefined();
     expect(document.head.querySelector('script')).toBeNull();
@@ -121,7 +121,7 @@ describe('ConsentManager', () => {
 
   it('Rechazar: guarda la cookie, no carga y no manda lo que esperaba', () => {
     const { analytics, load } = setup({ showBanner: true, showPreferences: true });
-    analytics.track({ name: 'sign_up', method: 'email', source: 'home' });
+    analytics.track({ name: 'view_item', item: { item_id: 'T', item_name: 'Taza', priceCents: 1999, quantity: 1 } });
     fireEvent.click(screen.getByRole('button', { name: text.reject }));
     expect(document.cookie).toContain('aa_consent=v1.denied');
     expect(load).not.toHaveBeenCalled();
@@ -140,7 +140,7 @@ describe('ConsentManager', () => {
     expect(reload).toHaveBeenCalledOnce();
     expect((window as unknown as Record<string, unknown>)[`ga-disable-${ID}`]).toBe(true);
     const before = calls().length;
-    analytics.track({ name: 'sign_up', method: 'email', source: 'home' });
+    analytics.track({ name: 'view_item', item: { item_id: 'T', item_name: 'Taza', priceCents: 1999, quantity: 1 } });
     expect(calls()).toHaveLength(before);
   });
 
@@ -169,7 +169,7 @@ describe('ConsentManager', () => {
 
   it('rechazo guardado: lo que esperaba en la cola se tira al montar, y no sale aunque luego acepte', () => {
     const analytics = createAnalytics();
-    analytics.track({ name: 'sign_up', method: 'email', source: 'home' });
+    analytics.track({ name: 'view_item', item: { item_id: 'T', item_name: 'Taza', priceCents: 1999, quantity: 1 } });
     setup({ analytics: false, showPreferences: true }, analytics);
     fireEvent.click(screen.getByRole('button', { name: text.preferences }));
     fireEvent.click(screen.getByRole('button', { name: text.accept }));

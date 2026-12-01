@@ -49,6 +49,8 @@ export function SiteFooter({ consent }: { consent?: ReactNode } = {}) {
           {site.postalAddress && <span>{formatPostalAddress(site.postalAddress)}</span>}
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <Link href="/politicas#privacidad">{t.privacidad}</Link>
+          {/* En todas las páginas, también la home: lo exige la My Health My Data Act (decisión 2 de docs/legal). */}
+          <Link href="/privacidad-salud">{t.salud}</Link>
           <Link href="/politicas#terminos">{t.terminos}</Link>
           {consent}
         </div>

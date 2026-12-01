@@ -17,7 +17,7 @@ describe('EmailCapture', () => {
     expect(screen.getAllByRole('textbox')).toHaveLength(1);
     expect(screen.getByText(/Te das de baja con un clic/)).toBeTruthy();
     expect(screen.getByText(/mayores de 18/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: t.privacy }).getAttribute('href')).toBe('/politicas#privacidad-reto');
+    expect(screen.getByRole('link', { name: t.privacy }).getAttribute('href')).toBe('/privacidad-salud'); // donde se recogen, se enlaza su política (MHMDA)
   });
 
   it('vacío o inválido: error con role=alert, aria-invalid y NO envía', async () => {

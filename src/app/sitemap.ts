@@ -15,5 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: p.images.map((i) => `${site.url}${i.jpg}`),
     })),
     { url: `${site.url}/politicas`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${site.url}/privacidad-salud`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }

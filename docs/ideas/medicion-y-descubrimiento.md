@@ -61,7 +61,7 @@ Lo que ya funciona, por orden de impacto:
 1. Consentimiento + GA4 + Search Console/Bing (base legal y medición).
 2. `purchase` server-side desde el webhook (Measurement Protocol) + UTM en el pedido.
 3. Datos estructurados + robots + Merchant Center.
-4. Política actualizada → abogado.
+4. Política actualizada → abogado. Estado y runbook: `docs/legal/README.md`.
 5. Meta CAPI: solo el día que haya presupuesto de anuncios.
 
 ## Decisiones (Luis, 2026-11-28)

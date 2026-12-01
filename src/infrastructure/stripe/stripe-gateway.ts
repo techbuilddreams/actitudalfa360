@@ -13,6 +13,8 @@ interface Options {
   webhookSecret?: string;
   automaticTax: boolean;
   deliveryDays: { min: number; max: number };
+  /** Aviso «sin devoluciones» junto al botón de pagar (`checkoutReturnsNotice`). */
+  returnsNotice: string;
 }
 
 /** Adaptador Stripe: traduce entre Stripe y nuestro dominio. Nada fuera de aquí conoce Stripe. */
@@ -112,7 +114,7 @@ function toAddress(s: Stripe.Checkout.Session): ShippingAddress | null {
 /** Parámetros de la sesión de pago: función pura, testeable sin red. Precio y envío salen siempre del servidor. */
 export function buildCheckoutSessionParams(
   req: CheckoutRequest,
-  opts: Pick<Options, 'automaticTax' | 'deliveryDays'>,
+  opts: Pick<Options, 'automaticTax' | 'deliveryDays' | 'returnsNotice'>,
 ): Stripe.Checkout.SessionCreateParams {
   const lines = req.cart.lines.map((l) => ({ sku: l.variant.sku, quantity: l.quantity }));
   return {
@@ -145,6 +147,8 @@ export function buildCheckoutSessionParams(
         },
       },
     ],
+    // Visible en el punto de venta, no solo en la política (Fla. Stat. 501.142; pregunta 9 del paquete del abogado).
+    custom_text: { submit: { message: opts.returnsNotice } },
     phone_number_collection: { enabled: false }, // Printify no lo exige; un campo menos en el pago
     automatic_tax: { enabled: opts.automaticTax },
     success_url: req.successUrl,

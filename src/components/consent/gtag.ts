@@ -4,6 +4,8 @@
  * El <script> lo crea código ya autorizado por el nonce, así que 'strict-dynamic' lo deja pasar.
  */
 
+import { isUnmeasuredPath, safeLocation } from '@/lib/analytics';
+
 export const GTAG_SRC = 'https://www.googletagmanager.com/gtag/js';
 
 type GtagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
@@ -27,7 +29,24 @@ export function loadGtag(measurementId: string, win: GtagWindow = window, doc: D
   doc.head.appendChild(s);
 }
 
-export const gtagEvent = (name: string, params: Record<string, unknown>, win: GtagWindow = window) => win.gtag?.('event', name, params);
+/**
+ * Todo evento lleva `page_location` y `page_referrer` YA saneados: sin ellos gtag.js manda `document.location` y
+ * `document.referrer` crudos (un correo en la query, el `cs_…` de /gracias). Lo que traiga el evento manda.
+ */
+export const gtagEvent = (name: string, params: Record<string, unknown>, win: GtagWindow = window) =>
+  win.gtag?.('event', name, {
+    page_location: safeLocation(win.location.href),
+    page_referrer: safeReferrer(win.document.referrer),
+    ...params,
+  });
+
+/** El referrer saneado; si viene de una página que no se mide (el reto), solo el origen: si no, la visita saldría igual. */
+function safeReferrer(ref: string): string {
+  const safe = safeLocation(ref);
+  if (!safe) return safe;
+  const u = new URL(safe);
+  return isUnmeasuredPath(u.pathname) ? `${u.origin}/` : safe;
+}
 
 /** Al retirar el permiso: dice a Google que pare, activa su apagado documentado (`ga-disable-<ID>`) y borra sus cookies. */
 export function revokeGtag(measurementId: string, win: GtagWindow = window): void {

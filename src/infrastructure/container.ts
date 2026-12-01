@@ -11,6 +11,7 @@ import { makeHandlePayment } from '@/application/use-cases/handle-payment';
 import type { OrderRepository } from '@/application/ports/order-repository';
 import { staticCatalog } from './catalog/static-catalog';
 import { StripeGateway } from './stripe/stripe-gateway';
+import { checkoutReturnsNotice } from '@/lib/policy-facts';
 import { PrintifyFulfillment } from './printify/printify-fulfillment';
 import { getDb } from './db/client';
 import { checkSchema, type SchemaStatus } from './db/schema-status';
@@ -60,6 +61,7 @@ export function paymentGateway(): StripeGateway {
       min: site.shipping.handlingDays.min + site.shipping.transitDays.min,
       max: site.shipping.handlingDays.max + site.shipping.transitDays.max,
     },
+    returnsNotice: checkoutReturnsNotice(),
   });
   return payments;
 }
