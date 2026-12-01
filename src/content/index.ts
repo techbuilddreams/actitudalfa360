@@ -4,6 +4,8 @@ import { publicEnv } from '@/config/env';
 import { site } from '@/config/site';
 import { formatMoney, formatMoneyShort, usd } from '@/domain/money';
 import { fillCopy } from '@/lib/fill-copy';
+import { formatLongDate } from '@/lib/format-long-date';
+import { formatPostalAddress } from '@/domain/postal-address';
 import { PRICES } from '@/infrastructure/catalog/prices';
 
 const pub = publicEnv();
@@ -31,6 +33,11 @@ export const copy = fillCopy(texts, {
   estadoLegal: site.legalState,
   diasBorrado: String(site.privacy.deleteAfterUnsubscribeDays),
   diasRespuesta: String(site.privacy.responseDays),
+  fechaVigencia: formatLongDate(site.privacy.effectiveDate),
+  aniosPedidos: String(site.privacy.orderRetentionYears),
+  marca: site.name,
+  razonSocial: site.legalName,
+  direccion: site.postalAddress ? formatPostalAddress(site.postalAddress) : site.legalState,
   precioMembresia: formatMoneyShort(usd(site.membership.priceCents)),
   // Puntuación máxima: un punto por pilar cada día. El día del ejemplo es relativo al total (12 de 30).
   puntosMax: String(site.challenge.days * raw.pillars.length),

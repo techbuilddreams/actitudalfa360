@@ -2,10 +2,17 @@
 
 Plan general: `docs/ideas/medicion-y-descubrimiento.md` §5. Lo que se le manda al abogado: `paquete-abogado.md`.
 
-## Dónde estamos (30-11-2026)
+## Dónde estamos (01-12-2026)
 
 - Rama `politica-abogado`. Paquete para el abogado escrito. Arreglo de código hecho: ningún correo ni `cs_…` sale a
   Google en `page_location`/`page_referrer` (hallazgo del Rompedor; tests rojo → verde).
+- **Luis decidió 1, 2 y 4: sí** (01-12-2026). Hecho en esta rama, TDD:
+  - 1: el reto no se mide. `isUnmeasuredPath` (`src/lib/analytics.ts`): en `/reto…` y `/privacidad-salud` gtag.js no
+    se carga; si ya estaba, `ga-disable-<ID>` lo apaga hasta salir. `sign_up` eliminado.
+  - 2: `/privacidad-salud` (texto en `copy.json → saludPrivacidad`), enlazada desde el pie de todas las páginas.
+  - 4: `custom_text.submit` en Stripe Checkout con `checkoutReturnsNotice()` (mismas frases que /politicas).
+  - Política reescrita con los cambios de §3 del paquete: lista única de datos, encargados por nombre, plazos,
+    derechos (ver/corregir/borrar), GPC/DNT, menores, fecha de vigencia y «Cambios a esta política».
 - Equipo que trabajó: Auditor código↔política (mapa de datos), Especialista «mínimo legal», Especialista «exposición
   máxima», Rompedor de política, Investigador de contratación legal.
 - **Nada está en producción**: la compuerta de F3 bloquea el deploy. La revisión llega antes de publicar, que es lo
@@ -38,26 +45,35 @@ Plan general: `docs/ideas/medicion-y-descubrimiento.md` §5. Lo que se le manda 
 
 ## Decisiones abiertas (con la recomendación del CTO)
 
-1. **No mandar a GA4 nada de las páginas del reto** (ni la visita ni `sign_up`). Recomendado. Los dos especialistas
+1. ✅ **Decidido sí (01-12).** **No mandar a GA4 nada de las páginas del reto** (ni la visita ni `sign_up`). Los dos especialistas
    coinciden: corta de raíz el riesgo de «compartir datos de salud» en Washington y los reclamos de CIPA. Las altas
    se cuentan en Postgres (F3). Cambia una frase de la política.
-2. **Política de datos de salud separada**, enlazada desde la home (Washington). Recomendado hacerla antes de abrir
+2. ✅ **Decidido sí (01-12).** **Política de datos de salud separada**, enlazada desde la home (Washington). Recomendado hacerla antes de abrir
    F3, sin esperar al abogado: es barata y los dos especialistas la ven necesaria si la ley aplica.
 3. **Visitantes de la UE: banner o no medir allí.** Recomendación: esperar la respuesta del abogado (pregunta 13). El
    banner ya está hecho y probado.
-4. **«Sin devoluciones» visible en el pago** (texto propio en Stripe Checkout). Recomendado: cuesta una línea.
+4. ✅ **Decidido sí (01-12).** **«Sin devoluciones» visible en el pago** (texto propio en Stripe Checkout).
 5. **Términos completos con casilla de aceptación** en el pago. El texto se escribe DESPUÉS de las respuestas del
    abogado (arbitraje sí/no lo decide él).
 
 ## Orden de ejecución
 
-1. Luis: decide 1, 2 y 4 → yo: código y texto nuevo de la política (TDD), en esta rama.
+1. ~~Luis: decide 1, 2 y 4 → yo: código y texto nuevo de la política (TDD), en esta rama.~~ Hecho 01-12.
 2. Luis: consulta de $25 + contratación de la revisión → manda el paquete.
 3. Con las respuestas: Términos, texto final, decisión 3.
 4. Antes de publicar: runbook de consola de GA4 hecho (ver el doc de medición). Sin eso la sección de medición es falsa.
 
+## Al publicar (no olvidar)
+
+- `site.privacy.effectiveDate` (`src/config/site.ts`) = fecha real de publicación, y otra vez cada vez que cambie el
+  texto de /politicas o /privacidad-salud.
+- `site.privacy.orderRetentionYears` = 7 es un techo propuesto: lo fija la respuesta a la pregunta 7. Cuando exista,
+  hace falta el borrado real de pedidos viejos (hoy no hay job): la política lo promete.
+- El aviso de devoluciones en Stripe se ve en el pago de prueba: comprobarlo en un Checkout de test antes de abrir.
+
 ## Deliberadamente NO hecho
 
-- No reescribimos la política antes de que Luis decida 1, 2 y 4: cada frase es una promesa ante la FTC.
+- Decisión 3 (UE: banner o no medir) sigue esperando al abogado (pregunta 13). El banner se queda como está.
+- Términos completos con casilla: después del abogado (arbitraje).
 - Sin auditoría de accesibilidad (WCAG) todavía. Riesgo real (cartas ADA en Florida), pero es otro proyecto.
 - Membresía, vídeo incrustado y la app del Ciclo reabren esta revisión: no se lanzan sin pasar por aquí.

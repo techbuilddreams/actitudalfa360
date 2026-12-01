@@ -49,7 +49,7 @@ describe('una sola fuente para cada dato de dinero', () => {
   it('plazos de envío y días del reto salen de site.ts: con otros valores, no queda ningún número viejo', async () => {
     vi.doMock('@/config/site', async (orig) => {
       const real = (await orig<typeof import('@/config/site')>()).site;
-      return { site: { ...real, shipping: { ...real.shipping, handlingDays: { min: 1, max: 2 }, transitDays: { min: 4, max: 6 } }, returns: { days: 14 }, challenge: { days: 21 }, privacy: { deleteAfterUnsubscribeDays: 45, responseDays: 10 } } };
+      return { site: { ...real, shipping: { ...real.shipping, handlingDays: { min: 1, max: 2 }, transitDays: { min: 4, max: 6 } }, returns: { days: 14 }, challenge: { days: 21 }, privacy: { ...real.privacy, deleteAfterUnsubscribeDays: 45, responseDays: 10 } } };
     });
     const { copy } = await import('@/content');
     const { staticCatalog } = await import('@/infrastructure/catalog/static-catalog');

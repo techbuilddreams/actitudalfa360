@@ -19,8 +19,12 @@ export const site = {
     transitDays: { min: 3, max: 7 },
   },
   returns: { days: 30 },
-  /** Plazos prometidos en la política del reto (requisitos de F3). */
-  privacy: { deleteAfterUnsubscribeDays: 30, responseDays: 30 },
+  /**
+   * Plazos prometidos en las políticas (requisitos de F3 los del reto).
+   * `effectiveDate`: fecha de vigencia de /politicas y /privacidad-salud. Se cambia CADA VEZ que cambia su texto,
+   * y al publicar (docs/legal/README.md). `orderRetentionYears`: techo propuesto, pendiente de la pregunta 7 del abogado.
+   */
+  privacy: { deleteAfterUnsubscribeDays: 30, responseDays: 30, orderRetentionYears: 7, effectiveDate: '2026-12-01' },
   /** Imagen para compartir (1200×630). Cada página con openGraph propio la repite: Next no la hereda del layout. */
   ogImage: { url: '/img/og.jpg', width: 1200, height: 630 },
   /** Duración del reto (días de calendario). */

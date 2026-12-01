@@ -74,6 +74,11 @@ publicar; le enviaremos el texto nuevo.
 7. Ya corregido en el código (30-11-2026): un correo metido en un enlace de campaña podía llegar a Google en la URL.
 8. **No publicar la sección de medición** hasta que la consola de Google Analytics esté configurada como dice el texto
    (retención 14 meses, sin Signals, sin compartir datos, medición mejorada apagada).
+9. **Decidido el 01-12-2026 (ya hecho en el código):** las páginas del reto no envían nada a Google Analytics, ni la
+   visita ni el alta (pregunta 3); hay una política de datos de salud separada en `/privacidad-salud`, enlazada desde el
+   pie de todas las páginas, también la de inicio (pregunta 4); y el aviso «sin devoluciones por cambio de opinión» se
+   ve junto al botón de pagar de Stripe (pregunta 9).
+10. **Conservación de pedidos:** el texto nuevo propone un techo de 7 años. Lo ajustaremos a su respuesta (pregunta 7).
 
 ---
 
@@ -133,7 +138,10 @@ publicar; le enviaremos el texto nuevo.
 
 ---
 
-## Anexo A: texto vigente de /politicas (borrador, no publicado)
+## Anexo A: texto ANTERIOR de /politicas (borrador, no publicado)
+
+> El texto nuevo, que ya incorpora la §3, está en `/politicas` y `/privacidad-salud` (anexo B). Este queda para
+> comparar.
 
 **Envíos.** Cada producto se imprime a pedido en EE. UU. La producción toma 2–5 días hábiles y la entrega 3–7 días
 hábiles más. [Costo de envío por pedido], se muestra antes de pagar. Por ahora enviamos solo dentro de Estados Unidos.
@@ -189,3 +197,110 @@ ligeramente entre la pantalla y el producto impreso. El nombre, el sello y los d
 propiedad de la marca.
 
 **Contacto.** hola@actitudalfa360.com · 2125 Biscayne Blvd, Ste 204, Miami, FL 33137
+
+## Anexo B: texto NUEVO (01-12-2026, aún no publicado)
+
+Generado desde `src/content/copy.json`; la fuente de verdad es el código. Envíos, devoluciones y términos no cambian (anexo A).
+
+### /politicas — Privacidad
+
+*Vigente desde el 1 de diciembre de 2026*
+
+Responsable de tus datos: Tech Build Dreams LLC, dueña de la marca Actitud Alfa 360, 2125 Biscayne Blvd, Ste 204, Miami, FL 33137, United States. Para cualquier pregunta sobre esta política: hola@actitudalfa360.com.
+
+**Qué datos recogemos.**
+
+- Cuando compras: tu nombre, tu correo y tu dirección de envío, que escribes en la página de pago de Stripe, y lo que pides (artículos, importes y número de pedido). No te pedimos teléfono.
+- Los datos de tu tarjeta los recoge Stripe; nunca los vemos ni los guardamos.
+- Si te apuntas al reto: tu correo, tu zona horaria, tu nivel y lo que marcas cada noche (ver «La lista del reto», más abajo).
+- Si medimos tu visita: las cookies de Google Analytics, tu dirección IP, tu navegador y tu dispositivo, las páginas y productos que ves, y los parámetros de campaña (utm_) del enlace por el que llegaste (ver «Qué medimos y por qué»).
+- En toda visita, para que la web funcione: tu dirección IP y la página que pides quedan en los registros de Vercel, que aloja la web. Además usamos tu IP durante un minuto, en memoria y sin guardarla, para frenar abusos.
+- En la Unión Europea, el Reino Unido y Suiza: una cookie propia (aa_consent) que recuerda si aceptaste o rechazaste la medición.
+
+**Para qué los usamos.**
+
+- Cobrar, imprimir y enviar tu pedido, mandarte la confirmación y el número de rastreo, y atender tus reclamos.
+- Cumplir nuestras obligaciones fiscales y contables.
+- Si medimos tu visita: saber qué páginas sirven y qué campañas traen ventas.
+- Mantener la web en marcha y protegerla de abusos.
+- No vendemos tus datos, no los usamos para anuncios y no los compartimos para publicidad.
+
+**Con quién los compartimos.**
+
+- Stripe cobra el pago. Recibe tu nombre, tu correo, tu dirección de envío, los datos de tu tarjeta y lo que pides; y, si medimos tu visita, los identificadores de la visita y de la campaña.
+- Printify y sus imprentas imprimen y envían tu pedido. Reciben tu nombre, tu dirección, tu correo y lo que pediste, y dan a la compañía de transporte lo necesario para entregarlo. Printify te manda el número de rastreo.
+- Supabase guarda los pedidos en nuestra base de datos.
+- Vercel aloja la web: cada visita pasa por sus servidores.
+- Hostinger es el servidor de correo con el que te mandamos la confirmación del pedido.
+- Google recibe los datos de medición, solo si medimos tu visita.
+- Resend envía los correos del reto.
+- Fuera de eso, solo daríamos tus datos si una ley o una orden judicial nos obliga.
+
+**Cuánto los guardamos.**
+
+- Pedidos: mientras los necesitemos para atender reclamos y cumplir las obligaciones fiscales y contables, y como máximo 7 años desde la compra; después los borramos. Stripe conserva su propio registro del pago según sus obligaciones.
+- Medición: Google borra los datos de cada visita a los 14 meses.
+- Campaña por la que llegaste: hasta 90 días en tu navegador; con tu pedido, lo que dure el pedido.
+- Tu elección sobre la medición (aa_consent): 6 meses en tu navegador.
+- Registros de acceso: los plazos de Vercel. La IP que usamos contra abusos: un minuto, en memoria.
+- Datos del reto: ver su política, más abajo.
+
+**Tus derechos.** Puedes pedirnos ver los datos que tenemos de ti, corregirlos o borrarlos. Escríbenos a hola@actitudalfa360.com desde el correo con el que compraste o te apuntaste, para saber que eres tú. Respondemos en 30 días. Si borramos tus datos, guardamos solo lo que la ley nos obligue a conservar (por ejemplo, el registro fiscal de una compra) y te decimos qué. Pedirlo no cambia cómo te tratamos.
+
+**Global Privacy Control y Do Not Track.** Si tu navegador envía la señal Global Privacy Control, no medimos tu visita, estés donde estés. No respondemos a la señal Do Not Track (DNT): no hay acuerdo sobre qué debe hacerse con ella. Si no quieres que te midamos, usa Global Privacy Control o, en la Unión Europea, el Reino Unido y Suiza, pulsa «Rechazar». Aparte de Google Analytics, y solo si medimos tu visita, no dejamos que otras empresas recojan datos de lo que haces en esta web.
+
+**Menores.** Esta web no está dirigida a menores de 13 años y no recogemos sus datos a sabiendas. Si crees que un menor nos dio datos, escríbenos y los borramos. El reto es solo para mayores de 18 años.
+
+**La lista del reto.** Los datos del reto (tu correo, tu zona horaria, tu nivel y lo que marcas cada noche) tienen su propia política: Política de privacidad de datos de salud del consumidor (`/privacidad-salud`).
+
+**Qué medimos y por qué.**
+
+- Usamos Google Analytics 4 para saber qué páginas sirven y dónde se traba la gente: las páginas que visitas, los productos que ves, cuándo empiezas a pagar y cuándo compras. Con eso decidimos qué mejorar. Para contar visitas, Google Analytics pone sus cookies (_ga) y recibe tu dirección IP, tu navegador y tu dispositivo.
+- Cuando compras, y solo si medimos tu visita, nuestro servidor le avisa a Google Analytics: el número de pedido, los productos, el importe y los identificadores de tu visita (de las cookies _ga y _ga_…). Esos identificadores viajan con tu pago por Stripe y quedan en su registro del pago. Nunca tu nombre, correo, teléfono ni dirección. Si no medimos tu visita, Google no se entera de tu compra.
+- Si llegaste por un enlace de campaña (los parámetros utm_ de la dirección), lo recordamos en tu navegador hasta 90 días y lo guardamos con tu pedido (y en el registro del pago en Stripe), para saber qué campañas traen ventas. Si el enlace trae un correo, lo descartamos. Solo si medimos tu visita; si retiras el permiso, se borra de tu navegador.
+- Lo que no medimos: no enviamos tu correo, ni las casillas del reto, ni nada de tu salud. En las páginas del reto no medimos nada: ni la visita ni el alta. Allí Google Analytics ni se carga.
+- No usamos anuncios: Google Signals y la personalización de anuncios están apagadas, y estos datos no se comparten para publicidad.
+- Google borra los datos de cada visita a los 14 meses; solo quedan totales sin datos personales.
+- Cómo decir no: si tu navegador envía la señal Global Privacy Control, no medimos nada. En la Unión Europea, el Reino Unido y Suiza no medimos hasta que aceptas, y puedes cambiar de idea cuando quieras en «Preferencias de cookies», al pie de cada página. Tu elección se guarda en una cookie propia durante 6 meses; después te volvemos a preguntar.
+
+**Cambios a esta política.** Si cambiamos esta política, publicamos aquí la versión nueva con su fecha de vigencia. Si el cambio afecta de forma importante a cómo usamos datos que ya tenemos, te avisamos por correo antes de aplicarlo, si tenemos tu correo, y te pedimos permiso cuando la ley lo exija.
+
+**Junto al botón de pagar (Stripe Checkout):** Cada pieza se imprime a pedido: no aceptamos devoluciones por cambio de opinión. Si llega dañado, defectuoso o equivocado, escríbenos dentro de los 30 días siguientes a la entrega y te enviamos un reemplazo o te devolvemos el dinero.
+
+### /privacidad-salud — Política de privacidad de datos de salud del consumidor
+
+*Vigente desde el 1 de diciembre de 2026*
+
+Algunas leyes de EE. UU., como la My Health My Data Act del estado de Washington, pueden considerar datos de salud lo que marcas en el reto de 30 días. Esta política explica qué hacemos con esos datos. Responsable: Tech Build Dreams LLC, dueña de la marca Actitud Alfa 360, 2125 Biscayne Blvd, Ste 204, Miami, FL 33137, United States.
+
+**Qué datos recogemos y para qué.**
+
+- Qué guardamos: tu correo, tu zona horaria, tu nivel (Base o Estándar), las cuatro casillas que marcas cada noche (sí o no) y, si lo pediste, que te avisemos de la membresía.
+- Nada más: no guardamos peso, medidas ni síntomas. La promesa de cada mañana la escribes para ti; no la guardamos.
+- Para qué: mandarte el registro de cada noche a tu hora y calcular tu puntuación. Y, solo si lo marcaste, avisarte cuando abra la membresía. Para nada más.
+
+**De dónde salen.**
+
+- Solo de ti: lo que escribes al apuntarte y lo que marcas cada noche. No los compramos ni los pedimos a nadie.
+
+**Con quién los compartimos.**
+
+- No los vendemos ni los compartimos con nadie. No tenemos empresas filiales.
+- Los tratan, por cuenta nuestra y solo para el reto, estos encargados en EE. UU.: Resend (envía los correos), Supabase (guarda los datos) y Vercel (aloja la web).
+- No se usan para anuncios ni van a herramientas de medición: en las páginas del reto no hay Google Analytics.
+- Solo los daríamos si una ley o una orden judicial nos obliga.
+
+**Cuánto los guardamos.**
+
+- Mientras participes en el reto.
+- Te das de baja con un clic desde cualquier correo. Al darte de baja borramos tus casillas en 30 días; guardamos solo tu correo en una lista de bajas, para no volver a escribirte.
+
+**Tus derechos y cómo ejercerlos.**
+
+- Confirmar si tenemos datos tuyos del reto y verlos, junto con la lista de quién los ha recibido.
+- Borrarlos. Se lo pedimos también a los encargados de arriba; lo que quede en copias de seguridad se borra en un máximo de 6 meses.
+- Retirar tu permiso: date de baja desde cualquier correo.
+- Para cualquiera de estos, escribe a hola@actitudalfa360.com desde el correo con el que te apuntaste. Respondemos en 30 días.
+- Si rechazamos tu solicitud, puedes apelar respondiendo a ese correo. Te contestamos por escrito en 45 días, con el motivo. Si mantenemos el rechazo, puedes reclamar ante el Fiscal General de Washington (atg.wa.gov).
+
+El reto es para mayores de 18 años. Lo demás (compras, medición de la web) está en nuestra política general (`/politicas`).

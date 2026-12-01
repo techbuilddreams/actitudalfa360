@@ -229,29 +229,89 @@
   "politicas": {
     "title": "Envíos, devoluciones y privacidad | Actitud Alfa 360",
     "description": "{envioTitulo} solo en EE. UU. Producción de {diasProduccion} días hábiles y envío de {diasEnvio}. Reemplazo o reembolso por daño, defecto o error en {diasDevolucion} días.",
+    "vigencia": "Vigente desde el {fechaVigencia}",
+    "privacidad": {
+      "intro": "Responsable de tus datos: {razonSocial}, dueña de la marca {marca}, {direccion}. Para cualquier pregunta sobre esta política: {correo}.",
+      "datos": {
+        "h3": "Qué datos recogemos",
+        "items": [
+          "Cuando compras: tu nombre, tu correo y tu dirección de envío, que escribes en la página de pago de Stripe, y lo que pides (artículos, importes y número de pedido). No te pedimos teléfono.",
+          "Los datos de tu tarjeta los recoge Stripe; nunca los vemos ni los guardamos.",
+          "Si te apuntas al reto: tu correo, tu zona horaria, tu nivel y lo que marcas cada noche (ver «La lista del reto», más abajo).",
+          "Si medimos tu visita: las cookies de Google Analytics, tu dirección IP, tu navegador y tu dispositivo, las páginas y productos que ves, y los parámetros de campaña (utm_) del enlace por el que llegaste (ver «Qué medimos y por qué»).",
+          "En toda visita, para que la web funcione: tu dirección IP y la página que pides quedan en los registros de Vercel, que aloja la web. Además usamos tu IP durante un minuto, en memoria y sin guardarla, para frenar abusos.",
+          "En la Unión Europea, el Reino Unido y Suiza: una cookie propia (aa_consent) que recuerda si aceptaste o rechazaste la medición."
+        ]
+      },
+      "usos": {
+        "h3": "Para qué los usamos",
+        "items": [
+          "Cobrar, imprimir y enviar tu pedido, mandarte la confirmación y el número de rastreo, y atender tus reclamos.",
+          "Cumplir nuestras obligaciones fiscales y contables.",
+          "Si medimos tu visita: saber qué páginas sirven y qué campañas traen ventas.",
+          "Mantener la web en marcha y protegerla de abusos.",
+          "No vendemos tus datos, no los usamos para anuncios y no los compartimos para publicidad."
+        ]
+      },
+      "encargados": {
+        "h3": "Con quién los compartimos",
+        "intro": "Solo con proveedores que los tratan por cuenta nuestra y para lo que dice esta política:",
+        "items": [
+          "Stripe cobra el pago. Recibe tu nombre, tu correo, tu dirección de envío, los datos de tu tarjeta y lo que pides; y, si medimos tu visita, los identificadores de la visita y de la campaña.",
+          "Printify y sus imprentas imprimen y envían tu pedido. Reciben tu nombre, tu dirección, tu correo y lo que pediste, y dan a la compañía de transporte lo necesario para entregarlo. Printify te manda el número de rastreo.",
+          "Supabase guarda los pedidos en nuestra base de datos.",
+          "Vercel aloja la web: cada visita pasa por sus servidores.",
+          "Hostinger es el servidor de correo con el que te mandamos la confirmación del pedido.",
+          "Google recibe los datos de medición, solo si medimos tu visita.",
+          "Resend envía los correos del reto.",
+          "Fuera de eso, solo daríamos tus datos si una ley o una orden judicial nos obliga."
+        ]
+      },
+      "conservacion": {
+        "h3": "Cuánto los guardamos",
+        "items": [
+          "Pedidos: mientras los necesitemos para atender reclamos y cumplir las obligaciones fiscales y contables, y como máximo {aniosPedidos} años desde la compra; después los borramos. Stripe conserva su propio registro del pago según sus obligaciones.",
+          "Medición: Google borra los datos de cada visita a los 14 meses.",
+          "Campaña por la que llegaste: hasta 90 días en tu navegador; con tu pedido, lo que dure el pedido.",
+          "Tu elección sobre la medición (aa_consent): 6 meses en tu navegador.",
+          "Registros de acceso: los plazos de Vercel. La IP que usamos contra abusos: un minuto, en memoria.",
+          "Datos del reto: ver su política, más abajo."
+        ]
+      },
+      "derechos": {
+        "h3": "Tus derechos",
+        "body": "Puedes pedirnos ver los datos que tenemos de ti, corregirlos o borrarlos. Escríbenos a {correo} desde el correo con el que compraste o te apuntaste, para saber que eres tú. Respondemos en {diasRespuesta} días. Si borramos tus datos, guardamos solo lo que la ley nos obligue a conservar (por ejemplo, el registro fiscal de una compra) y te decimos qué. Pedirlo no cambia cómo te tratamos."
+      },
+      "senales": {
+        "h3": "Global Privacy Control y Do Not Track",
+        "body": "Si tu navegador envía la señal Global Privacy Control, no medimos tu visita, estés donde estés. No respondemos a la señal Do Not Track (DNT): no hay acuerdo sobre qué debe hacerse con ella. Si no quieres que te midamos, usa Global Privacy Control o, en la Unión Europea, el Reino Unido y Suiza, pulsa «Rechazar». Aparte de Google Analytics, y solo si medimos tu visita, no dejamos que otras empresas recojan datos de lo que haces en esta web."
+      },
+      "menores": {
+        "h3": "Menores",
+        "body": "Esta web no está dirigida a menores de 13 años y no recogemos sus datos a sabiendas. Si crees que un menor nos dio datos, escríbenos y los borramos. El reto es solo para mayores de 18 años."
+      }
+    },
     "retoPrivacy": {
       "h3": "La lista del reto",
-      "items": [
-        "Qué guardamos: tu correo, tu zona horaria, tu nivel (Base o Estándar), las cuatro casillas que marcas cada noche y, si lo pediste, que te avisemos de la membresía. Nada más: no guardamos peso, medidas ni síntomas. La promesa de cada mañana la escribes para ti; no la guardamos.",
-        "Para qué: mandarte el registro de cada noche a tu hora y calcular tu puntuación. Y, solo si lo marcaste, avisarte cuando abra la membresía.",
-        "Tus casillas no se usan para anuncios, no se envían a herramientas de medición y no se venden ni se comparten.",
-        "Quién lo procesa, por cuenta nuestra y solo para el reto: Resend (envía los correos), Supabase (guarda los datos) y Vercel (aloja la web), en EE. UU.",
-        "Te das de baja con un clic desde cualquier correo. Al darte de baja borramos tus casillas en {diasBorrado} días; guardamos solo tu correo en una lista de bajas, para no volver a escribirte.",
-        "El reto es para mayores de 18 años.",
-        "Para ver o borrar tus datos, escribe a {correo}. Respondemos en {diasRespuesta} días."
-      ]
+      "before": "Los datos del reto (tu correo, tu zona horaria, tu nivel y lo que marcas cada noche) tienen su propia política: ",
+      "link": "Política de privacidad de datos de salud del consumidor",
+      "after": "."
     },
     "medicion": {
       "h3": "Qué medimos y por qué",
       "items": [
-        "Usamos Google Analytics 4 para saber qué páginas sirven y dónde se traba la gente: las páginas que visitas, los productos que ves, cuándo empiezas a pagar, cuándo compras y cuándo te apuntas al reto. Con eso decidimos qué mejorar. Para contar visitas, Google Analytics pone sus cookies (_ga) y recibe tu dirección IP, tu navegador y tu dispositivo.",
+        "Usamos Google Analytics 4 para saber qué páginas sirven y dónde se traba la gente: las páginas que visitas, los productos que ves, cuándo empiezas a pagar y cuándo compras. Con eso decidimos qué mejorar. Para contar visitas, Google Analytics pone sus cookies (_ga) y recibe tu dirección IP, tu navegador y tu dispositivo.",
         "Cuando compras, y solo si medimos tu visita, nuestro servidor le avisa a Google Analytics: el número de pedido, los productos, el importe y los identificadores de tu visita (de las cookies _ga y _ga_…). Esos identificadores viajan con tu pago por Stripe y quedan en su registro del pago. Nunca tu nombre, correo, teléfono ni dirección. Si no medimos tu visita, Google no se entera de tu compra.",
         "Si llegaste por un enlace de campaña (los parámetros utm_ de la dirección), lo recordamos en tu navegador hasta 90 días y lo guardamos con tu pedido (y en el registro del pago en Stripe), para saber qué campañas traen ventas. Si el enlace trae un correo, lo descartamos. Solo si medimos tu visita; si retiras el permiso, se borra de tu navegador.",
-        "Lo que no medimos: no enviamos tu correo, ni las casillas del reto, ni nada de tu salud. Cuando te apuntas al reto, Google solo sabe que alguien se apuntó.",
+        "Lo que no medimos: no enviamos tu correo, ni las casillas del reto, ni nada de tu salud. En las páginas del reto no medimos nada: ni la visita ni el alta. Allí Google Analytics ni se carga.",
         "No usamos anuncios: Google Signals y la personalización de anuncios están apagadas, y estos datos no se comparten para publicidad.",
         "Google borra los datos de cada visita a los 14 meses; solo quedan totales sin datos personales.",
         "Cómo decir no: si tu navegador envía la señal Global Privacy Control, no medimos nada. En la Unión Europea, el Reino Unido y Suiza no medimos hasta que aceptas, y puedes cambiar de idea cuando quieras en «Preferencias de cookies», al pie de cada página. Tu elección se guarda en una cookie propia durante 6 meses; después te volvemos a preguntar."
       ]
+    },
+    "cambios": {
+      "h2": "Cambios a esta política",
+      "body": "Si cambiamos esta política, publicamos aquí la versión nueva con su fecha de vigencia. Si el cambio afecta de forma importante a cómo usamos datos que ya tenemos, te avisamos por correo antes de aplicarlo, si tenemos tu correo, y te pedimos permiso cuando la ley lo exija."
     }
   },
   "organization": {
@@ -519,7 +579,8 @@
     "tienda": "Tienda",
     "envios": "Envíos y devoluciones",
     "privacidad": "Privacidad",
-    "terminos": "Términos"
+    "terminos": "Términos",
+    "salud": "Privacidad de datos de salud"
   },
   "consent": {
     "label": "Medición del sitio",
@@ -539,5 +600,63 @@
     "errorStart": "No se pudo iniciar el pago.",
     "errorNetwork": "No se pudo conectar.",
     "errorRetry": "Intenta de nuevo en un momento."
+  },
+  "saludPrivacidad": {
+    "title": "Privacidad de datos de salud | Actitud Alfa 360",
+    "description": "Qué datos del reto de {diasReto} días guardamos, para qué, con quién, y cómo verlos, borrarlos o retirar tu permiso.",
+    "h1": "Política de privacidad de datos de salud del consumidor",
+    "vigencia": "Vigente desde el {fechaVigencia}",
+    "intro": "Algunas leyes de EE. UU., como la My Health My Data Act del estado de Washington, pueden considerar datos de salud lo que marcas en el reto de {diasReto} días. Esta política explica qué hacemos con esos datos. Responsable: {razonSocial}, dueña de la marca {marca}, {direccion}.",
+    "sections": [
+      {
+        "id": "que-recogemos",
+        "h2": "Qué datos recogemos y para qué",
+        "items": [
+          "Qué guardamos: tu correo, tu zona horaria, tu nivel (Base o Estándar), las cuatro casillas que marcas cada noche (sí o no) y, si lo pediste, que te avisemos de la membresía.",
+          "Nada más: no guardamos peso, medidas ni síntomas. La promesa de cada mañana la escribes para ti; no la guardamos.",
+          "Para qué: mandarte el registro de cada noche a tu hora y calcular tu puntuación. Y, solo si lo marcaste, avisarte cuando abra la membresía. Para nada más."
+        ]
+      },
+      {
+        "id": "de-donde",
+        "h2": "De dónde salen",
+        "items": [
+          "Solo de ti: lo que escribes al apuntarte y lo que marcas cada noche. No los compramos ni los pedimos a nadie."
+        ]
+      },
+      {
+        "id": "con-quien",
+        "h2": "Con quién los compartimos",
+        "items": [
+          "No los vendemos ni los compartimos con nadie. No tenemos empresas filiales.",
+          "Los tratan, por cuenta nuestra y solo para el reto, estos encargados en EE. UU.: Resend (envía los correos), Supabase (guarda los datos) y Vercel (aloja la web).",
+          "No se usan para anuncios ni van a herramientas de medición: en las páginas del reto no hay Google Analytics.",
+          "Solo los daríamos si una ley o una orden judicial nos obliga."
+        ]
+      },
+      {
+        "id": "cuanto",
+        "h2": "Cuánto los guardamos",
+        "items": [
+          "Mientras participes en el reto.",
+          "Te das de baja con un clic desde cualquier correo. Al darte de baja borramos tus casillas en {diasBorrado} días; guardamos solo tu correo en una lista de bajas, para no volver a escribirte."
+        ]
+      },
+      {
+        "id": "derechos",
+        "h2": "Tus derechos y cómo ejercerlos",
+        "items": [
+          "Confirmar si tenemos datos tuyos del reto y verlos, junto con la lista de quién los ha recibido.",
+          "Borrarlos. Se lo pedimos también a los encargados de arriba; lo que quede en copias de seguridad se borra en un máximo de 6 meses.",
+          "Retirar tu permiso: date de baja desde cualquier correo.",
+          "Para cualquiera de estos, escribe a {correo} desde el correo con el que te apuntaste. Respondemos en {diasRespuesta} días.",
+          "Si rechazamos tu solicitud, puedes apelar respondiendo a ese correo. Te contestamos por escrito en 45 días, con el motivo. Si mantenemos el rechazo, puedes reclamar ante el Fiscal General de Washington (atg.wa.gov)."
+        ]
+      }
+    ],
+    "edad": "El reto es para mayores de 18 años.",
+    "generalBefore": "Lo demás (compras, medición de la web) está en nuestra ",
+    "generalLink": "política general",
+    "generalAfter": "."
   }
 }
