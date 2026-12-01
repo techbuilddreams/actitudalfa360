@@ -35,6 +35,16 @@ describe('/privacidad-salud', () => {
     expect(text).toMatch(/promesa.*no la guardamos/);
   });
 
+  it('dice también lo que queda en los registros de Vercel al apuntarse (IP y página): «nada más» no puede callarlo', () => {
+    render(<PrivacidadSalud />);
+    expect(section('que-recogemos')).toMatch(/registros de Vercel/);
+  });
+  it('no dice que en el reto «no hay» Google Analytics: dice que no le envía nada', () => {
+    render(<PrivacidadSalud />);
+    expect(section('con-quien')).not.toMatch(/no hay Google Analytics/);
+    expect(section('con-quien')).toMatch(/no se envía nada a Google Analytics/);
+  });
+
   it('de dónde salen: solo de la persona', () => {
     render(<PrivacidadSalud />);
     expect(section('de-donde')).toMatch(/Solo de ti/);

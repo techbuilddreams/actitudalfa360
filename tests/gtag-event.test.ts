@@ -28,4 +28,13 @@ describe('gtagEvent: ningún evento sale con la URL cruda', () => {
     gtagEvent('page_view', { page_location: 'https://a.com/p', page_title: 'P' }, win);
     expect(gtag.mock.calls[0]![2]).toMatchObject({ page_location: 'https://a.com/p', page_title: 'P' });
   });
+
+  it('si se viene del reto (o de /privacidad-salud), el referrer se queda en el origen: la visita al reto no sale', () => {
+    for (const ref of ['https://a.com/reto-30-dias?utm_source=tiktok', 'https://a.com/privacidad-salud']) {
+      const { gtag, win } = fakeWin('https://a.com/', ref);
+      gtagEvent('page_view', { page_location: 'https://a.com/' }, win);
+      expect(gtag.mock.calls[0]![2]).toMatchObject({ page_referrer: 'https://a.com/' });
+      expect(JSON.stringify(gtag.mock.calls)).not.toMatch(/reto|salud|tiktok/);
+    }
+  });
 });

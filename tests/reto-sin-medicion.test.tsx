@@ -39,10 +39,12 @@ function go(path: string) {
 
 function mount(d: Partial<ConsentDecision>) {
   const load = vi.fn(loadGtag);
-  const view = render(<ConsentManager measurementId={ID} decision={decision(d)} text={text} analytics={createAnalytics()} load={load} reload={vi.fn()} />);
+  // UNA instancia, como el singleton de producción: con una nueva por render, todo quedaría en cola y nada se vería.
+  const analytics = createAnalytics();
+  const view = render(<ConsentManager measurementId={ID} decision={decision(d)} text={text} analytics={analytics} load={load} reload={vi.fn()} />);
   const navigate = (path: string) => {
     go(path);
-    view.rerender(<ConsentManager measurementId={ID} decision={decision(d)} text={text} analytics={createAnalytics()} load={load} reload={vi.fn()} />);
+    view.rerender(<ConsentManager measurementId={ID} decision={decision(d)} text={text} analytics={analytics} load={load} reload={vi.fn()} />);
   };
   return { load, navigate };
 }

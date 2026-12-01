@@ -182,6 +182,18 @@ describe('/politicas: envíos y devoluciones salen de policyPhrases (Merchant Ce
   });
 });
 
+describe('/politicas: nada que el código no cumpla (Rompedor, 2026-12-01)', () => {
+  it('no promete un plazo para la IP del límite de peticiones: el mapa en memoria no caduca solo', () => {
+    render(<Politicas />);
+    expect(all()).not.toMatch(/un minuto/);
+    expect(all()).toMatch(/solo en memoria/);
+  });
+  it('no dice que gtag.js «ni se carga» en el reto: tras navegar en el cliente sigue en memoria, apagado', () => {
+    render(<Politicas />);
+    expect(all()).not.toMatch(/ni se carga/);
+  });
+});
+
 describe('/politicas: sin marcadores sin rellenar', () => {
   it('ningún {marcador} llega a la página', () => {
     render(<Politicas />);

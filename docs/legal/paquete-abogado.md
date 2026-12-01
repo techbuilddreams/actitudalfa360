@@ -214,7 +214,7 @@ Responsable de tus datos: Tech Build Dreams LLC, dueña de la marca Actitud Alfa
 - Los datos de tu tarjeta los recoge Stripe; nunca los vemos ni los guardamos.
 - Si te apuntas al reto: tu correo, tu zona horaria, tu nivel y lo que marcas cada noche (ver «La lista del reto», más abajo).
 - Si medimos tu visita: las cookies de Google Analytics, tu dirección IP, tu navegador y tu dispositivo, las páginas y productos que ves, y los parámetros de campaña (utm_) del enlace por el que llegaste (ver «Qué medimos y por qué»).
-- En toda visita, para que la web funcione: tu dirección IP y la página que pides quedan en los registros de Vercel, que aloja la web. Además usamos tu IP durante un minuto, en memoria y sin guardarla, para frenar abusos.
+- En toda visita, para que la web funcione: tu dirección IP y la página que pides quedan en los registros de Vercel, que aloja la web. Además usamos tu IP solo en memoria, sin guardarla en disco ni en la base de datos, para frenar abusos.
 - En la Unión Europea, el Reino Unido y Suiza: una cookie propia (aa_consent) que recuerda si aceptaste o rechazaste la medición.
 
 **Para qué los usamos.**
@@ -242,7 +242,7 @@ Responsable de tus datos: Tech Build Dreams LLC, dueña de la marca Actitud Alfa
 - Medición: Google borra los datos de cada visita a los 14 meses.
 - Campaña por la que llegaste: hasta 90 días en tu navegador; con tu pedido, lo que dure el pedido.
 - Tu elección sobre la medición (aa_consent): 6 meses en tu navegador.
-- Registros de acceso: los plazos de Vercel. La IP que usamos contra abusos: un minuto, en memoria.
+- Registros de acceso: los plazos de Vercel. La IP que usamos contra abusos: solo en memoria, hasta que el servidor se reinicia.
 - Datos del reto: ver su política, más abajo.
 
 **Tus derechos.** Puedes pedirnos ver los datos que tenemos de ti, corregirlos o borrarlos. Escríbenos a hola@actitudalfa360.com desde el correo con el que compraste o te apuntaste, para saber que eres tú. Respondemos en 30 días. Si borramos tus datos, guardamos solo lo que la ley nos obligue a conservar (por ejemplo, el registro fiscal de una compra) y te decimos qué. Pedirlo no cambia cómo te tratamos.
@@ -258,7 +258,7 @@ Responsable de tus datos: Tech Build Dreams LLC, dueña de la marca Actitud Alfa
 - Usamos Google Analytics 4 para saber qué páginas sirven y dónde se traba la gente: las páginas que visitas, los productos que ves, cuándo empiezas a pagar y cuándo compras. Con eso decidimos qué mejorar. Para contar visitas, Google Analytics pone sus cookies (_ga) y recibe tu dirección IP, tu navegador y tu dispositivo.
 - Cuando compras, y solo si medimos tu visita, nuestro servidor le avisa a Google Analytics: el número de pedido, los productos, el importe y los identificadores de tu visita (de las cookies _ga y _ga_…). Esos identificadores viajan con tu pago por Stripe y quedan en su registro del pago. Nunca tu nombre, correo, teléfono ni dirección. Si no medimos tu visita, Google no se entera de tu compra.
 - Si llegaste por un enlace de campaña (los parámetros utm_ de la dirección), lo recordamos en tu navegador hasta 90 días y lo guardamos con tu pedido (y en el registro del pago en Stripe), para saber qué campañas traen ventas. Si el enlace trae un correo, lo descartamos. Solo si medimos tu visita; si retiras el permiso, se borra de tu navegador.
-- Lo que no medimos: no enviamos tu correo, ni las casillas del reto, ni nada de tu salud. En las páginas del reto no medimos nada: ni la visita ni el alta. Allí Google Analytics ni se carga.
+- Lo que no medimos: no enviamos tu correo, ni las casillas del reto, ni nada de tu salud. En las páginas del reto no medimos nada: ni la visita ni el alta. Desde allí no se envía nada a Google Analytics.
 - No usamos anuncios: Google Signals y la personalización de anuncios están apagadas, y estos datos no se comparten para publicidad.
 - Google borra los datos de cada visita a los 14 meses; solo quedan totales sin datos personales.
 - Cómo decir no: si tu navegador envía la señal Global Privacy Control, no medimos nada. En la Unión Europea, el Reino Unido y Suiza no medimos hasta que aceptas, y puedes cambiar de idea cuando quieras en «Preferencias de cookies», al pie de cada página. Tu elección se guarda en una cookie propia durante 6 meses; después te volvemos a preguntar.
@@ -276,7 +276,7 @@ Algunas leyes de EE. UU., como la My Health My Data Act del estado de Washington
 **Qué datos recogemos y para qué.**
 
 - Qué guardamos: tu correo, tu zona horaria, tu nivel (Base o Estándar), las cuatro casillas que marcas cada noche (sí o no) y, si lo pediste, que te avisemos de la membresía.
-- Nada más: no guardamos peso, medidas ni síntomas. La promesa de cada mañana la escribes para ti; no la guardamos.
+- Nada más: no guardamos peso, medidas ni síntomas. Como en toda la web, al apuntarte tu dirección IP y la página quedan en los registros de Vercel, que aloja la web. La promesa de cada mañana la escribes para ti; no la guardamos.
 - Para qué: mandarte el registro de cada noche a tu hora y calcular tu puntuación. Y, solo si lo marcaste, avisarte cuando abra la membresía. Para nada más.
 
 **De dónde salen.**
@@ -287,7 +287,7 @@ Algunas leyes de EE. UU., como la My Health My Data Act del estado de Washington
 
 - No los vendemos ni los compartimos con nadie. No tenemos empresas filiales.
 - Los tratan, por cuenta nuestra y solo para el reto, estos encargados en EE. UU.: Resend (envía los correos), Supabase (guarda los datos) y Vercel (aloja la web).
-- No se usan para anuncios ni van a herramientas de medición: en las páginas del reto no hay Google Analytics.
+- No se usan para anuncios ni van a herramientas de medición: desde las páginas del reto no se envía nada a Google Analytics.
 - Solo los daríamos si una ley o una orden judicial nos obliga.
 
 **Cuánto los guardamos.**

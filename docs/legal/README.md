@@ -70,6 +70,23 @@ Plan general: `docs/ideas/medicion-y-descubrimiento.md` §5. Lo que se le manda 
 - `site.privacy.orderRetentionYears` = 7 es un techo propuesto: lo fija la respuesta a la pregunta 7. Cuando exista,
   hace falta el borrado real de pedidos viejos (hoy no hay job): la política lo promete.
 - El aviso de devoluciones en Stripe se ve en el pago de prueba: comprobarlo en un Checkout de test antes de abrir.
+  (El cableado en `container.ts` no tiene test: un `returnsNotice: ''` se publicaría sin aviso. Lo cubre esta prueba.)
+- Prueba en navegador real (pestaña Red, filtro `collect`): de `/` al reto en el cliente, y quedarse/cerrar la pestaña
+  allí → cero peticiones a Google. Los tests usan un gtag falso; que gtag.js respete `ga-disable` al vuelo no está probado.
+- Si se activa el export GA4→BigQuery (plan de medición), la frase «Google borra… a los 14 meses» deja de ser
+  cierta: hay que fijar la caducidad de las tablas o cambiar el texto ANTES.
+- F3: las promesas de /privacidad-salud (baja con un clic, borrado a 30 días, Resend) describen F3; hoy
+  `LogRetoSignup` no guarda nada. Revisarlas contra el código de F3 antes de abrir.
+
+## Para el abogado (hallazgos del Rompedor, 01-12, no resueltos en código)
+
+- Stripe (Radar, Link), Printify (escribe al cliente) y Google actúan en parte como responsables propios, no solo
+  «por cuenta nuestra». ¿Cómo lo decimos?
+- «No te pedimos teléfono»: si Stripe Link está activo en el Dashboard, Link puede pedirlo.
+- El aviso interno de venta (`order-email.ts`) manda correo, teléfono y dirección del cliente a nuestro buzón
+  (`ORDER_NOTIFY_EMAIL`) vía Hostinger: ¿hace falta describirlo?
+- «Encargados en EE. UU.»: el borde de Vercel atiende desde todo el mundo.
+- MHMDA: si la excepción de «necesario para el servicio» cubre recoger sin consentimiento aparte (pregunta 2).
 
 ## Deliberadamente NO hecho
 
