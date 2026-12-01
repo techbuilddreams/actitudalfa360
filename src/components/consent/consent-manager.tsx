@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CONSENT_COOKIE, CONSENT_MAX_AGE_DAYS, serializeConsentCookie, type ConsentChoice, type ConsentDecision } from '@/domain/consent';
-import { analytics as pageAnalytics, type Analytics } from '@/lib/analytics';
+import { analytics as pageAnalytics, isUnmeasuredPath, type Analytics } from '@/lib/analytics';
 import { configureAttribution, forgetCampaign, rememberCampaign } from '@/lib/attribution-client';
 import { clearGaCookies, gtagEvent, loadGtag, revokeGtag } from './gtag';
 
@@ -34,6 +34,8 @@ function remember(choice: ConsentChoice) {
 export function ConsentManager({ measurementId, decision, text: t, analytics = pageAnalytics, load = loadGtag, reload = () => window.location.reload() }: Props) {
   const [open, setOpen] = useState(decision.showBanner);
   const loaded = useRef(false);
+  /** Hay permiso (del servidor al cargar, o del banner en esta página). Medir, además, depende de la página. */
+  const permitted = useRef(decision.analytics);
 
   const start = () => {
     if (!loaded.current) load(measurementId);
@@ -43,9 +45,28 @@ export function ConsentManager({ measurementId, decision, text: t, analytics = p
     rememberCampaign();
   };
 
+  /** El interruptor documentado de gtag.js: con `true` no sale ningún hit, tampoco los automáticos (user_engagement). */
+  const setKillSwitch = (off: boolean) => {
+    if (loaded.current) (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = off;
+  };
+
+  /**
+   * Lo que toca en la página actual: en el reto, nada (ni se carga gtag.js, ni page_view, ni se recuerda la campaña);
+   * fuera, se arranca si hay permiso y se manda (o se encola) el page_view propio.
+   */
+  const syncPage = () => {
+    const page = window.location.pathname;
+    if (isUnmeasuredPath(page)) return setKillSwitch(true);
+    if (permitted.current) {
+      start();
+      setKillSwitch(false);
+    }
+    // Sin permiso aún (banner abierto), espera en la cola y sale si acepta aquí; con rechazo, se tira.
+    analytics.track({ name: 'page_view', location: window.location.href, title: document.title });
+  };
+
   useEffect(() => {
-    if (decision.analytics) start();
-    else {
+    if (!decision.analytics) {
       // Un _ga de otra visita (otra región, o elección caducada) no se queda sin permiso.
       clearGaCookies();
       forgetCampaign();
@@ -55,21 +76,27 @@ export function ConsentManager({ measurementId, decision, text: t, analytics = p
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // page_view propio en cada página (también en la navegación en cliente). Va DESPUÉS del efecto de arriba.
-  // La ref recuerda la última ruta medida: ni re-renders ni el doble efecto de StrictMode la repiten.
+  // Cada página (también en la navegación en cliente). Va DESPUÉS del efecto de arriba.
+  // La ref recuerda la última ruta vista: ni re-renders ni el doble efecto de StrictMode la repiten.
   const pathname = usePathname();
   const lastPage = useRef<string | null>(null);
   useEffect(() => {
     const page = window.location.pathname;
     if (lastPage.current === page) return;
     lastPage.current = page;
-    analytics.track({ name: 'page_view', location: window.location.href, title: document.title });
+    syncPage();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, analytics]);
 
   const choose = (choice: ConsentChoice) => {
     remember(choice);
     setOpen(false);
-    if (choice === 'granted') return start();
+    if (choice === 'granted') {
+      permitted.current = true;
+      if (!isUnmeasuredPath(window.location.pathname)) start();
+      return;
+    }
+    permitted.current = false;
     analytics.disable();
     clearGaCookies();
     forgetCampaign();

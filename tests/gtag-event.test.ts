@@ -8,11 +8,11 @@ const fakeWin = (href: string, referrer = '') => {
 };
 
 describe('gtagEvent: ningún evento sale con la URL cruda', () => {
-  it('sign_up lleva page_location saneado, no la query con un correo', () => {
-    const { gtag, win } = fakeWin('https://a.com/reto-30-dias?email=ana%40x.com&utm_source=tiktok');
-    gtagEvent('sign_up', { method: 'email', source: 'reto' }, win);
-    expect(gtag).toHaveBeenCalledWith('event', 'sign_up', expect.objectContaining({
-      method: 'email', source: 'reto', page_location: 'https://a.com/reto-30-dias?utm_source=tiktok',
+  it('un evento lleva page_location saneado, no la query con un correo', () => {
+    const { gtag, win } = fakeWin('https://a.com/productos/taza?email=ana%40x.com&utm_source=tiktok');
+    gtagEvent('view_item', { currency: 'USD' }, win);
+    expect(gtag).toHaveBeenCalledWith('event', 'view_item', expect.objectContaining({
+      currency: 'USD', page_location: 'https://a.com/productos/taza?utm_source=tiktok',
     }));
   });
 

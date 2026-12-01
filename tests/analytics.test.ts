@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { checkoutItems, createAnalytics, safeLocation, toGtag, type AnalyticsEvent, type Sink } from '@/lib/analytics';
+import { checkoutItems, createAnalytics, isUnmeasuredPath, safeLocation, toGtag, type AnalyticsEvent, type Sink } from '@/lib/analytics';
 
 /** Sink falso que RECHAZA lo que GA4 no acepta (lección de Tabla Jaladora: un booleano se pierde en silencio). */
 function strictSink() {
@@ -33,14 +33,12 @@ describe('toGtag', () => {
     expect(p.currency).toBe('USD');
     expect(p.items).toHaveLength(2);
   });
-  it('sign_up: método y origen; nada más', () =>
-    expect(toGtag({ name: 'sign_up', method: 'email', source: 'reto' })).toEqual(['sign_up', { method: 'email', source: 'reto' }]));
   it('todo lo que produce pasa el sink estricto', () => {
     const { sink } = strictSink();
     const evs: AnalyticsEvent[] = [
       { name: 'view_item', item: taza },
       { name: 'begin_checkout', items: [taza, vaso] },
-      { name: 'sign_up', method: 'email', source: 'home' },
+      { name: 'page_view', location: 'https://a.com/', title: 'Inicio' },
     ];
     for (const e of evs) expect(() => sink(...toGtag(e))).not.toThrow();
   });
@@ -55,7 +53,7 @@ describe('checkoutItems', () => {
 });
 
 describe('createAnalytics', () => {
-  const ev: AnalyticsEvent = { name: 'sign_up', method: 'email', source: 'home' };
+  const ev: AnalyticsEvent = { name: 'page_view', location: 'https://a.com/', title: 'Inicio' };
 
   it('antes de decidir: guarda; al aceptar, manda en orden', () => {
     const a = createAnalytics();
@@ -63,7 +61,7 @@ describe('createAnalytics', () => {
     a.track(ev);
     const { sink, calls } = strictSink();
     a.enable(sink);
-    expect(calls.map((c) => c[0])).toEqual(['view_item', 'sign_up']);
+    expect(calls.map((c) => c[0])).toEqual(['view_item', 'page_view']);
     a.track(ev);
     expect(calls).toHaveLength(3);
   });
@@ -130,11 +128,18 @@ describe('cola: solo la página en la que se acepta', () => {
   it('lo que esperaba de páginas anteriores no sale al aceptar (no se midió antes del permiso)', () => {
     let page = '/a';
     const a = createAnalytics({ currentPage: () => page });
-    a.track({ name: 'sign_up', method: 'email', source: 'home' });
+    a.track({ name: 'page_view', location: 'https://a.com/a', title: 'A' });
     page = '/b';
-    a.track({ name: 'sign_up', method: 'email', source: 'reto' });
+    a.track({ name: 'page_view', location: 'https://a.com/b', title: 'B' });
     const { sink, calls } = strictSink();
     a.enable(sink);
-    expect(calls).toEqual([['sign_up', { method: 'email', source: 'reto' }]]);
+    expect(calls).toEqual([['page_view', { page_location: 'https://a.com/b', page_title: 'B' }]]);
   });
+});
+
+describe('isUnmeasuredPath: las páginas del reto no se miden (decisión 1 de docs/legal, 2026-12-01)', () => {
+  it.each(['/reto-30-dias', '/reto-30-dias/', '/reto-30-dias/registro', '/reto', '/reto/', '/reto/hoy', '/reto-7-dias', '/privacidad-salud'])('%s: no se mide', (p) =>
+    expect(isUnmeasuredPath(p)).toBe(true));
+  it.each(['/', '/productos/taza-negra-15oz', '/politicas', '/gracias', '/retorno', '/retos-de-otro'])('%s: se mide', (p) =>
+    expect(isUnmeasuredPath(p)).toBe(false));
 });

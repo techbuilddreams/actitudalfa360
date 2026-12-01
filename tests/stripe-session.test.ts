@@ -8,7 +8,7 @@ import { staticCatalog } from '@/infrastructure/catalog/static-catalog';
 
 const cart = priceCart([{ sku: 'AA360-TAZA-15-NEGRA', quantity: 2 }], (s) => staticCatalog.findVariant(s));
 const req = { cart, shipping: usd(899), successUrl: 'https://s.test/ok', cancelUrl: 'https://s.test/productos/taza-negra-15oz' };
-const opts = { automaticTax: false, deliveryDays: { min: 5, max: 12 } };
+const opts = { automaticTax: false, deliveryDays: { min: 5, max: 12 }, returnsNotice: 'Sin devoluciones por cambio de opinión.' };
 
 describe('buildCheckoutSessionParams', () => {
   it('no pide teléfono: Printify no lo necesita y cada campo extra cuesta conversión', () => {
@@ -41,6 +41,11 @@ describe('buildCheckoutSessionParams', () => {
   });
 });
 
+describe('«sin devoluciones» visible en el pago (decisión 4 de docs/legal, 2026-12-01)', () => {
+  it('el aviso va junto al botón de pagar, tal cual', () =>
+    expect(buildCheckoutSessionParams(req, opts).custom_text).toEqual({ submit: { message: opts.returnsNotice } }));
+});
+
 describe('atribución en la sesión de pago', () => {
   const attribution = { gaClientId: '123.456', gaSessionId: '1700000123', utm: { source: 'tiktok', medium: null, campaign: 'reto', term: null, content: null } };
 
@@ -60,7 +65,7 @@ describe('atribución en la sesión de pago', () => {
 
 describe('parseWebhook lee la atribución (evento firmado de verdad, sin red)', () => {
   const secret = 'whsec_test_atribucion';
-  const gateway = new StripeGateway({ secretKey: 'sk_test_x', webhookSecret: secret, automaticTax: false, deliveryDays: { min: 1, max: 2 } });
+  const gateway = new StripeGateway({ secretKey: 'sk_test_x', webhookSecret: secret, automaticTax: false, deliveryDays: { min: 1, max: 2 }, returnsNotice: 'x' });
   const signed = (metadata: Record<string, string>) => {
     const payload = JSON.stringify({
       id: 'evt_1', object: 'event', type: 'checkout.session.completed',

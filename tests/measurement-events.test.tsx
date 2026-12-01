@@ -88,27 +88,16 @@ describe('begin_checkout: solo cuando el pago se abre', () => {
   });
 });
 
-describe('sign_up', () => {
+describe('alta en el reto: NADA sale a la medición (decisión 1 de docs/legal, 2026-12-01)', () => {
   const t = copy.capture;
   const fill = (email: string) => {
     fireEvent.input(screen.getByLabelText(t.label), { target: { value: email } });
     fireEvent.submit(screen.getByRole('button', { name: t.button }).closest('form')!);
   };
-  it('con 202: sign_up con método y origen, y NUNCA el correo', async () => {
-    render(<EmailCapture source="reto" text={t} submit={() => Promise.resolve(new Response('{}', { status: 202 }))} />);
+  it.each(['reto', 'home'] as const)('desde %s, con 202: el alta se confirma y no se manda ningún evento', async (source) => {
+    render(<EmailCapture source={source} text={t} submit={() => Promise.resolve(new Response('{}', { status: 202 }))} />);
     fill('Ana@Correo.com');
-    await waitFor(() => expect(names()).toEqual(['sign_up']));
-    expect(sent[0]![1]).toEqual({ method: 'email', source: 'reto' });
-    expect(JSON.stringify(sent)).not.toMatch(/correo|ana/i);
-  });
-  it('con error del servidor o de red: nada', async () => {
-    const { unmount } = render(<EmailCapture source="home" text={t} submit={() => Promise.resolve(new Response('{}', { status: 500 }))} />);
-    fill('ana@correo.com');
-    await screen.findByRole('alert');
-    unmount();
-    render(<EmailCapture source="home" text={t} submit={() => Promise.reject(new TypeError('red'))} />);
-    fill('ana@correo.com');
-    await screen.findByRole('alert');
+    await screen.findByRole('status');
     expect(names()).toEqual([]);
   });
 });
